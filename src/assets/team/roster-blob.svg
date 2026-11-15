@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" width="1284.82" height="1039.76" viewBox="0 0 1284.82 1039.76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 108">
+<g id="Ellipse 1" opacity="0.8" filter="url(#filter0_f_0_1086)">
+<path d="M469.693 208.55C688.499 130.72 943.206 207.013 1038.6 378.955C1133.99 550.897 1033.94 753.377 815.131 831.207C596.325 909.037 341.618 832.744 246.228 660.802C150.838 488.86 250.886 286.38 469.693 208.55Z" fill="url(#paint0_linear_0_1086)" fill-opacity="0.8"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_1086" x="62.9005" y="30.8508" width="1159.02" height="978.055" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="73.6029" result="effect1_foregroundBlur_0_1086"/>
+</filter>
+<linearGradient id="paint0_linear_0_1086" x1="78.3141" y1="602.327" x2="803.765" y2="199.861" gradientUnits="userSpaceOnUse">
+<stop stop-color="#413ECE"/>
+<stop offset="1" stop-color="#8684FF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
