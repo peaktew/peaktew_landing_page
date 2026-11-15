@@ -68,6 +68,10 @@ export default function Footer() {
             <Link to="/terms-of-service">Terms of Service</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
           </nav>
+          <nav aria-label="Footer navigation">
+            <h3>Help</h3>
+            <Link to="/#faq">FAQs</Link>
+          </nav>
 
           <div className="footer-connect">
             <h3>Stay connected</h3>

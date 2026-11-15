@@ -51,7 +51,7 @@
 .site-footer .footer-cta:hover { background: #54167d; transform: translateY(-2px); }
 .footer-details {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 40px;
   padding: 40px 0;
 }
