@@ -85,6 +85,24 @@ export const SoundProvider = ({ children }) => {
   }, [initializeAudio, isMuted, startPlayback]);
 
   useEffect(() => {
+    const pausePlayback = () => {
+      playAttemptRef.current += 1;
+      audioRef.current?.pause();
+      setIsPlaying(false);
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") pausePlayback();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", pausePlayback);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", pausePlayback);
+    };
+  }, []);
+
+  useEffect(() => {
     const retryPlayback = (event) => {
       if (isMutedRef.current) return;
       if (event.target instanceof Element && event.target.closest("[data-sound-toggle]")) return;
