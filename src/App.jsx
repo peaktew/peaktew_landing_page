@@ -17,6 +17,7 @@ const StoryPage = lazy(() => import("./pages/storypage"))
 const TermsOfServicePage = lazy(() => import("./pages/termsOfServicePage"))
 const PrivacyPolicyPage = lazy(() => import("./pages/privacyPolicyPage"))
 const CommunityPage = lazy(() => import("./pages/communityPage"))
+const TrackPage = lazy(() => import("./pages/TrackClicks"));
 
 function LegalRedirect({ to }) {
   const { search, hash } = useLocation()
@@ -24,12 +25,14 @@ function LegalRedirect({ to }) {
 }
 
 function App() {
+  const location = useLocation();
+  const isTrackingPage = location.pathname.startsWith("/go/");
 
   return (
     <DarkModeProvider>
       <SoundProvider>
         <div className="flex flex-col min-h-screen bg-white transition-colors duration-300">
-          <Navbar />
+          {!isTrackingPage && <Navbar />}
           <Suspense fallback={<div className="min-h-screen" aria-label="Loading page" />}>
             <Routes>
               <Route path="/" element={<LandingPage />} />
@@ -47,10 +50,15 @@ function App() {
               <Route path="/app-terms-conditions" element={<LegalRedirect to="/terms-of-service" />} />
               <Route path="/app-privacy-policy" element={<LegalRedirect to="/privacy-policy" />} />
               <Route path="/community-guidelines" element={<CommunityPage />} />
+              <Route path="/go/:campaignCode" element={<TrackPage />} />
             </Routes>
           </Suspense>
-          <Footer />
-          <SoundToggleButton />
+          {!isTrackingPage && (
+            <>
+              <Footer />
+              <SoundToggleButton />
+            </>
+          )}
         </div>
       </SoundProvider>
     </DarkModeProvider>
