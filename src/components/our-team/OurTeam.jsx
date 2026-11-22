@@ -4,6 +4,7 @@ import CountryFlag from "./CountryFlag";
 import { departments } from "./teamData";
 import "./OurTeam.css";
 import rosterBlob from "../../assets/team/roster-blob.svg";
+import defaultPerson from "../../assets/team/default-person.svg";
 
 const photos = import.meta.glob("../../assets/team/people/*.webp", {
   eager: true,
@@ -11,7 +12,9 @@ const photos = import.meta.glob("../../assets/team/people/*.webp", {
   import: "default",
 });
 
-const photoUrl = (key) => photos[`../../assets/team/people/${key}.webp`];
+const photoUrl = (key) => photos[`../../assets/team/people/${key?.trim()}.webp`] || defaultPerson;
+const locale = typeof navigator === "undefined" ? "en" : navigator.language;
+const countryNames = new Intl.DisplayNames([locale, "en"], { type: "region" });
 
 const ArrowIcon = () => (
   <svg viewBox="12.3636 2.1818 64 64" aria-hidden="true" focusable="false">
@@ -22,28 +25,35 @@ const ArrowIcon = () => (
   </svg>
 );
 
-const MemberCard = ({ member }) => (
-  <li className="team-card">
-    <div className="team-card__photo">
-      <img
-        src={photoUrl(member.photo)}
-        alt={`Portrait of ${member.name}`}
-        width="448"
-        height="448"
-        loading="lazy"
-        decoding="async"
-      />
-      <p className="team-card__country">
-        <CountryFlag country={member.country} className="team-card__flag" />
-        <span>{member.country}</span>
-      </p>
-    </div>
-    <div>
-      <h4 className="team-card__name">{member.name}</h4>
-      <p className="team-card__role">{member.title}</p>
-    </div>
-  </li>
-);
+const MemberCard = ({ member }) => {
+  const imageUrl = photoUrl(member.photo);
+  const isDefaultPhoto = imageUrl === defaultPerson;
+
+  return (
+    <li className="team-card">
+      <div className="team-card__photo">
+        <img
+          src={imageUrl}
+          alt={isDefaultPhoto
+            ? `No portrait available for ${member.name}`
+            : `Portrait of ${member.name}`}
+          width="448"
+          height="448"
+          loading="lazy"
+          decoding="async"
+        />
+        <p className="team-card__country">
+          <CountryFlag countryCode={member.countryCode} className="team-card__flag" />
+          <span>{countryNames.of(member.countryCode) ?? member.countryCode}</span>
+        </p>
+      </div>
+      <div>
+        <h4 className="team-card__name">{member.name}</h4>
+        <p className="team-card__role">{member.title}</p>
+      </div>
+    </li>
+  );
+};
 
 const Department = ({ department }) => {
   const trackRef = useRef(null);
