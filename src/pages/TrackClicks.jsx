@@ -92,11 +92,6 @@ export default function TrackClicks() {
                 return;
             }
 
-            if (!APPS_SCRIPT_URL) {
-                setMessage("Tracking service is not configured.");
-                return;
-            }
-
             const platform = detectPlatform();
 
             if (!platform) {

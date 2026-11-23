@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import music from "../assets/web-music.mp3";
 const SoundContext = createContext();
+import { useLocation } from "react-router-dom";
 
 export const useSound = () => {
   const context = useContext(SoundContext);
@@ -18,7 +19,12 @@ export const useSound = () => {
 };
 
 export const SoundProvider = ({ children }) => {
+  const location = useLocation();
+  const isTrackingPage = location.pathname.startsWith("/go/");
   const [isMuted, setIsMuted] = useState(() => {
+    if (isTrackingPage) {
+      return true;
+    }
     const saved = localStorage.getItem("siteMuted");
     return saved === "true";
   });
@@ -112,9 +118,11 @@ export const SoundProvider = ({ children }) => {
 
     window.addEventListener("click", retryPlayback);
     window.addEventListener("keydown", retryPlayback);
+    window.addEventListener("scroll", retryPlayback);
     return () => {
       window.removeEventListener("click", retryPlayback);
       window.removeEventListener("keydown", retryPlayback);
+      window.removeEventListener("scroll", retryPlayback);
     };
   }, [startPlayback]);
 
@@ -129,8 +137,9 @@ export const SoundProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    if (isTrackingPage) return;
     localStorage.setItem("siteMuted", JSON.stringify(isMuted));
-  }, [isMuted]);
+  }, [isMuted, isTrackingPage]);
 
   const toggleMute = useCallback(() => {
     const audio = audioRef.current;
