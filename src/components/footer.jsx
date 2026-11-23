@@ -63,12 +63,12 @@ export default function Footer() {
             <p>“Together, Unique In Our Own Way”</p>
             <span className="footer-muted">PeakTew, 2023</span>
           </div>
-          <nav aria-label="Footer legal links">
+          <nav className="footer-legal" aria-label="Footer legal links">
             <h3>Legal</h3>
             <Link to="/terms-of-service">Terms of Service</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
           </nav>
-          <nav aria-label="Footer navigation">
+          <nav className="footer-help" aria-label="Footer navigation">
             <h3>Help</h3>
             <Link to="/#faq">FAQs</Link>
           </nav>

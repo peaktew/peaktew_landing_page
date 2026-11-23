@@ -803,7 +803,7 @@ const LandingPage = () => {
       </motion.div>
 
       {/* FAQs Section */}
-      <div id="faq">
+      <div id="faq" className="overflow-x-clip">
         <HomeFaq />
       </div>
     </div>

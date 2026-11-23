@@ -11,6 +11,10 @@
   --team-stat: #6d28b2;
   --team-bg: #fff;
   --team-heading: linear-gradient(180deg, #a62ad2 2.4%, #6e1cbf 30.8%, #470974 97.6%);
+  --team-hero-title-first: var(--team-heading);
+  --team-hero-title-second: var(--team-heading);
+  --team-hero-lead: var(--team-heading);
+  --team-section-heading: var(--team-heading);
   --team-card-border: #e0e0e0;
   --team-cta-bg: #220239;
   --team-cta-hover: #3b0a60;
@@ -28,6 +32,10 @@
   --team-stat: #fff;
   --team-bg: #220239;
   --team-heading: linear-gradient(180deg, #fff 42%, #9c65d4 120%, #6e1cbf 178%, #470974 179%);
+  --team-hero-title-first: linear-gradient(180deg, #d7c1ee, #d7c1ee);
+  --team-hero-title-second: linear-gradient(180deg, #c19ee4, #b58ddf);
+  --team-hero-lead: linear-gradient(180deg, #c8a9e6, #b88ce0);
+  --team-section-heading: var(--team-hero-title-second);
   --team-cta-border: #fff;
 }
 
@@ -66,11 +74,24 @@
 
 .team-page .team-hero__title > span {
   display: block;
+  background-image: var(--team-hero-title-first);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.team-page .team-hero__title > span:last-child {
+  background-image: var(--team-hero-title-second);
 }
 
 .team-page .team-hero__lead {
   margin: 0;
   font: 400 clamp(26px, 4.23vw, 64px) / 1.3 Metropolis-600, sans-serif;
+  background-image: var(--team-hero-lead);
+}
+
+.team-page .team-roster__title,
+.team-page .team-dept__title {
+  background-image: var(--team-section-heading);
 }
 
 .team-page .team-hero__stage {

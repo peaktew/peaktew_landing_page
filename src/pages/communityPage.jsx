@@ -106,11 +106,26 @@ export function FaqItem({ question, answer }) {
   );
 }
 
-function FaqGroup({ title, items }) {
+function FaqGroup({ title, items, index = 0 }) {
   const id = useId();
+  const reduceMotion = useReducedMotion();
+  const isFromLeft = index % 2 === 0;
+  // Keep the horizontal offset within the container's side padding (16px on mobile)
+  // so the swipe animation stays strictly on the card and never clips or comes from off-screen
+  const initialX = reduceMotion ? 0 : (isFromLeft ? -16 : 16);
 
   return (
-    <div className="community-faq-group" data-open="true">
+    <motion.div
+      className="community-faq-group"
+      data-open="true"
+      initial={{ opacity: 0, x: initialX, scale: reduceMotion ? 1 : 0.985 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.5,
+        ease: [0.25, 0.1, 0.25, 1],
+      }}
+    >
       <h3 id={`${id}-title`}>
         <span>{title}</span>
       </h3>
@@ -119,7 +134,7 @@ function FaqGroup({ title, items }) {
           <FaqItem key={question} question={question} answer={answer} />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -141,8 +156,13 @@ export function HomeFaq() {
           </span>
         </motion.h2>
         <div id={`${id}-cards`} className="home-faq-cards">
-          {FAQ_GROUPS.map(group => (
-            <FaqGroup key={group.title} title={group.title} items={group.items} />
+          {FAQ_GROUPS.map((group, index) => (
+            <FaqGroup
+              key={group.title}
+              title={group.title}
+              items={group.items}
+              index={index}
+            />
           ))}
         </div>
       </section>

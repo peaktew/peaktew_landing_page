@@ -170,6 +170,7 @@
 .community-page.home-faq {
   padding-block: 64px 80px;
   background: transparent;
+  overflow-x: clip;
 }
 .home-faq .community-faq {
   margin-top: 0;
@@ -192,6 +193,7 @@
   display: flex;
   flex-direction: column;
   gap: inherit;
+  overflow-x: clip;
 }
 @media (min-width: 640px) {
   .community-page.home-faq .community-faq > h2 { font-size: 36px; line-height: 40px; }
