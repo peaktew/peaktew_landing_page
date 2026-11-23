@@ -32,6 +32,7 @@ import pfp3 from "../assets/Landing_page/pfp3.webp";
 import { useDarkMode } from "../components/DarkModeContext";
 import AnimatedText from "../components/animatedText";
 import { GlobeDemo } from "../components/globe/Globle";
+import { useLocation } from "react-router-dom";
 
 
 const NotificationCard = ({
@@ -79,6 +80,16 @@ const LandingPage = () => {
   const [shouldLoadLandingVideo, setShouldLoadLandingVideo] = useState(false);
   const videoSectionRef = useRef(null);
   const { isDarkMode, toggleDarkMode } = useDarkMode();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     const videoSection = videoSectionRef.current;
@@ -792,7 +803,9 @@ const LandingPage = () => {
       </motion.div>
 
       {/* FAQs Section */}
-      <HomeFaq />
+      <div id="faq" className="overflow-x-clip">
+        <HomeFaq />
+      </div>
     </div>
   );
 };

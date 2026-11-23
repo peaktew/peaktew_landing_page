@@ -106,39 +106,40 @@ export function FaqItem({ question, answer }) {
   );
 }
 
-function FaqGroup({ title, items }) {
-  const [open, setOpen] = useState(false);
+function FaqGroup({ title, items, index = 0 }) {
   const id = useId();
+  const reduceMotion = useReducedMotion();
+  const isFromLeft = index % 2 === 0;
+  // Keep the horizontal offset within the container's side padding (16px on mobile)
+  // so the swipe animation stays strictly on the card and never clips or comes from off-screen
+  const initialX = reduceMotion ? 0 : (isFromLeft ? -16 : 16);
 
   return (
-    <div className="community-faq-group" data-open={open}>
-      <h3>
-        <button
-          type="button"
-          id={`${id}-trigger`}
-          aria-expanded={open}
-          aria-controls={`${id}-panel`}
-          onClick={() => setOpen(value => !value)}
-        >
-          <span>{title}</span>
-          <span className="community-faq-icon" aria-hidden="true">
-            {open ? <FiChevronUp size={24} /> : <FiChevronDown size={24} />}
-          </span>
-        </button>
+    <motion.div
+      className="community-faq-group"
+      data-open="true"
+      initial={{ opacity: 0, x: initialX, scale: reduceMotion ? 1 : 0.985 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.5,
+        ease: [0.25, 0.1, 0.25, 1],
+      }}
+    >
+      <h3 id={`${id}-title`}>
+        <span>{title}</span>
       </h3>
-      <div id={`${id}-panel`} role="region" hidden={!open} aria-labelledby={`${id}-trigger`} className="community-faq-group-panel">
+      <div role="region" aria-labelledby={`${id}-title`} className="community-faq-group-panel">
         {items.map(([question, answer]) => (
           <FaqItem key={question} question={question} answer={answer} />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export function HomeFaq() {
-  const [open, setOpen] = useState(false);
   const id = useId();
-  const reduceMotion = useReducedMotion();
 
   return (
     <div className="community-page home-faq">
@@ -150,27 +151,18 @@ export function HomeFaq() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <button
-            type="button"
-            className="home-faq-trigger"
-            aria-expanded={open}
-            aria-controls={`${id}-cards`}
-            onClick={() => setOpen(value => !value)}
-          >
-            <span className="home-faq-label">
-              <span className="home-faq-title section-heading-gradient">FAQs</span>
-              <span className="home-faq-arrow">
-                {open ? <FiChevronUp aria-hidden="true" /> : <FiChevronDown aria-hidden="true" />}
-              </span>
-            </span>
-            <span className="home-faq-hint">
-              {open ? 'Hide frequently asked questions' : 'Show frequently asked questions'}
-            </span>
-          </button>
+          <span className="home-faq-label">
+            <span className="home-faq-title section-heading-gradient">FAQs</span>
+          </span>
         </motion.h2>
-        <div id={`${id}-cards`} className="home-faq-cards" hidden={!open}>
-          {FAQ_GROUPS.map(group => (
-            <FaqGroup key={group.title} title={group.title} items={group.items} />
+        <div id={`${id}-cards`} className="home-faq-cards">
+          {FAQ_GROUPS.map((group, index) => (
+            <FaqGroup
+              key={group.title}
+              title={group.title}
+              items={group.items}
+              index={index}
+            />
           ))}
         </div>
       </section>
