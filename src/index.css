@@ -432,6 +432,24 @@
   transform: rotate(30deg);
 }
 
+/* Small tablet-only nudges keep the reviews clear of the phone's content. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ipad-review-1 { left: 7%; }
+  .ipad-review-2 { left: min(63%, calc(100% - 276px)); }
+  .ipad-review-3 { left: 12%; bottom: 4%; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .ipad-review-1 { left: 12%; }
+  .ipad-review-2 { left: 65%; }
+  .ipad-review-3 { left: 19%; }
+}
+
+/* Bring the lower review back toward the phone on iPad Pro portrait. */
+@media (min-width: 1024px) and (max-width: 1032px) and (orientation: portrait) {
+  .ipad-review-3 { bottom: 9%; }
+}
+
 @media (max-width: 639px) {
   .notification-card {
     top: calc(var(--notification-top) - 6%) !important;

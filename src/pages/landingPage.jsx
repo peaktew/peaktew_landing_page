@@ -511,7 +511,7 @@ const LandingPage = () => {
 
           {/* Review Bubbles */}
           <motion.div
-            className="absolute left-[1%] bottom-[48%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[10%] md:bottom-[40%] lg:left-[15%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-1 absolute left-[1%] bottom-[48%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[10%] md:bottom-[40%] lg:left-[15%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -532,25 +532,25 @@ const LandingPage = () => {
                 ))}
             </div>
             <div className="text-xs sm:text-sm font-semibold text-[#220239] dark:text-white mb-1">
-              Brilliant
+              A great way to break the ice
             </div>
             <div className="text-xs text-[#220239] dark:text-white mb-2 sm:mb-4">
-              I love this app so much!!
+              Meeting people nearby feels so much easier.
             </div>
             <div className="flex items-center space-x-2">
               <img
                 src={pfp}
-                alt="Aananya J"
+                alt="Priya Patel"
                 className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover"
               />
               <span className="text-xs text-[#220239] dark:text-white font-medium">
-                Aananya J
+                Priya Patel
               </span>
             </div>
           </motion.div>
 
           <motion.div
-            className="absolute left-[45%] bottom-[18%] w-[200px] sm:left-[55%] sm:bottom-[23%] sm:w-[260px] md:left-[60%] md:bottom-[32%] lg:left-[62%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-2 absolute left-[45%] bottom-[18%] w-[200px] sm:left-[55%] sm:bottom-[23%] sm:w-[260px] md:left-[60%] md:bottom-[32%] lg:left-[62%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -589,7 +589,7 @@ const LandingPage = () => {
           </motion.div>
 
           <motion.div
-            className="absolute left-[5%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[10%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-3 absolute left-[5%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[10%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
