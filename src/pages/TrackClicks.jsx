@@ -17,7 +17,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwYzMLYKFN12S-yap_vVcMJ4FavsHlLTCcUFIzjbS46ONg5mlpIyjwdY-hyxv6GqD6ecA/exec";
+    "https://script.google.com/macros/s/AKfycbxaHuqV6lAJcVm55cilJuPXQatJEL6S0KgaDEHF3jzwDaHrZtTX4TdXZ5ylQUJXQ9j6UA/exec";
 
 const ANDROID_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.peaktew.apps";
@@ -52,8 +52,8 @@ function getVisitorId() {
             visitorId = globalThis.crypto?.randomUUID
                 ? globalThis.crypto.randomUUID()
                 : "visitor_" +
-                  Math.random().toString(36).substring(2) +
-                  Date.now().toString(36);
+                Math.random().toString(36).substring(2) +
+                Date.now().toString(36);
 
             localStorage.setItem(key, visitorId);
         }
@@ -145,11 +145,11 @@ export default function TrackClicks() {
                     );
                 });
 
-                // Give tracking up to 1.5 seconds before navigating.
+                // Give tracking up to 3 seconds before navigating.
                 await Promise.race([
                     trackingRequest,
                     new Promise((resolve) =>
-                        setTimeout(resolve, 1500)
+                        setTimeout(resolve, 3000)
                     ),
                 ]);
 
