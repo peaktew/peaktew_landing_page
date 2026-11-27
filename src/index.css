@@ -452,7 +452,11 @@
 
 @media (max-width: 639px) {
   .notification-card {
-    top: calc(var(--notification-top) - 6%) !important;
+    top: calc(var(--notification-top) - 10%) !important;
+  }
+
+  .notification-card--mobile-first {
+    top: 0 !important;
   }
 }
 

@@ -446,7 +446,7 @@ const LandingPage = () => {
             delay={0.1}
             top="5%"
             left="15%"
-            className="hidden sm:block"
+            className="notification-card--mobile-first"
           />
           <NotificationCard
             mobileSrc={not2Mobile}
@@ -541,11 +541,11 @@ const LandingPage = () => {
             <div className="flex items-center space-x-2">
               <img
                 src={pfp}
-                alt="Priya Patel"
+                alt="Emma W"
                 className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover"
               />
               <span className="text-xs text-[#220239] dark:text-white font-medium">
-                Priya Patel
+                Emma W
               </span>
             </div>
           </motion.div>
