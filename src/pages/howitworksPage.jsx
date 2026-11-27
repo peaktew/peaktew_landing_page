@@ -4,6 +4,7 @@ import { useDarkMode } from '../components/DarkModeContext';
 import htw2 from "../assets/htw2.webp";
 import htw3 from "../assets/htw3.webp";
 import howItWorksVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1.mp4";
+import howItWorksDarkVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1_dark.mp4";
 
 // Animation variants
 const containerVariants = {
@@ -160,7 +161,7 @@ const FeaturesPage = () => {
         >
           <video
             className="absolute inset-0 h-full w-full object-cover object-center md:static md:h-auto md:object-contain"
-            src={howItWorksVideo}
+            src={isDarkMode ? howItWorksDarkVideo : howItWorksVideo}
             autoPlay
             loop
             muted

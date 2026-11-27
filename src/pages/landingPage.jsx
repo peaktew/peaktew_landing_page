@@ -17,6 +17,7 @@ import not5Desktop from "../assets/Landing_page/not5-640.png";
 import welcome from "../assets/Landing_page/welcome.webp";
 import gradient from "../assets/Landing_page/gradient.png";
 import anime from "../assets/Landing_page/Homepage Animation.mp4";
+import darkAnime from "../assets/Landing_page/Homepage Animation_dark.mp4";
 import mascot from "../assets/Landing_page/mascot.png";
 import globeImage from "../assets/Landing_page/globe_img.png";
 import gradient3 from "../assets/Landing_page/gradient-3.png";
@@ -640,7 +641,7 @@ const LandingPage = () => {
       >
         <div className="absolute inset-0 bg-black/10 z-0 videoDiv">
           <video
-            src={shouldLoadLandingVideo ? anime : undefined}
+            src={shouldLoadLandingVideo ? (isDarkMode ? darkAnime : anime) : undefined}
             autoPlay
             loop
             muted
