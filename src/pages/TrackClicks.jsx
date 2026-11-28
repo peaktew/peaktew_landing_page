@@ -17,7 +17,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwYzMLYKFN12S-yap_vVcMJ4FavsHlLTCcUFIzjbS46ONg5mlpIyjwdY-hyxv6GqD6ecA/exec";
+    "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
 
 const ANDROID_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.peaktew.apps";
