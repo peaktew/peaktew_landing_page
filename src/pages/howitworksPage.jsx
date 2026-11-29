@@ -5,6 +5,7 @@ import htw2 from "../assets/htw2.webp";
 import htw3 from "../assets/htw3.webp";
 import howItWorksVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1.mp4";
 import howItWorksDarkVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1_dark.mp4";
+import bottomoVideo from "../assets/Promotional_video.mp4";
 
 // Animation variants
 const containerVariants = {
@@ -103,6 +104,26 @@ const steps = [
 
 const FeaturesPage = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
+const bottomVideoRef = React.useRef(null);
+const [loadBottomVideo, setLoadBottomVideo] = React.useState(false);
+
+React.useEffect(() => {
+  const section = bottomVideoRef.current;
+  if (!section) return;
+
+  const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      setLoadBottomVideo(true);
+      observer.disconnect();
+    }
+  },
+  { rootMargin: "0px 0px 1200px 0px" }
+);
+
+  observer.observe(section);
+  return () => observer.disconnect();
+}, []);
 
   return (
     <>
@@ -408,6 +429,23 @@ const FeaturesPage = () => {
           </motion.div>
         </div>
       </motion.section> */}
+      <section
+        ref={bottomVideoRef}
+        className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8"
+      >
+        <div className="aspect-video overflow-hidden rounded-2xl bg-[#220239]">
+          {loadBottomVideo && (
+            <video
+              src={bottomoVideo}
+              className="block h-full w-full object-contain"
+              aria-label="How PeakTew works"
+              preload="metadata"
+              controls
+              playsInline
+            />
+          )}
+        </div>
+      </section>
     </>
   );
 };

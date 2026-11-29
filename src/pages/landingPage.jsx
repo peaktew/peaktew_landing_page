@@ -490,14 +490,14 @@ const LandingPage = () => {
             delay={0.5}
             top="36%"
             left="20%"
-            className="z-10"
+            className="z-10 md:max-[1367px]:hidden"
           />
 
           {/* Welcome Message */}
           <motion.img
             src={welcome}
             alt="WELCOME"
-            className="absolute left-[60%] -translate-x-1/2 sm:left-1/2 xl:left-1/4 xl:translate-x-0 w-[300px] sm:w-[400px] md:w-[600px] lg:w-[850px] z-5"
+            className="absolute left-[63%] -translate-x-1/2 sm:left-0 sm:right-0 sm:mx-auto sm:translate-x-0 w-[300px] sm:w-[400px] md:w-[600px] lg:w-[700px] lg:mt-20 z-5"
             style={{ top: "35%" }}
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -512,7 +512,7 @@ const LandingPage = () => {
 
           {/* Review Bubbles */}
           <motion.div
-            className="ipad-review-1 absolute left-[1%] bottom-[48%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[10%] md:bottom-[40%] lg:left-[15%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-1 absolute left-[1%] 2xl:left-[30%] bottom-[48%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[10%] md:bottom-[40%] lg:left-[15%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -590,7 +590,7 @@ const LandingPage = () => {
           </motion.div>
 
           <motion.div
-            className="ipad-review-3 absolute left-[5%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[10%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-3 absolute left-[5%] 2xl:left-[32%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[10%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -633,7 +633,7 @@ const LandingPage = () => {
       {/* Video Section */}
       <motion.div
         ref={videoSectionRef}
-        className="relative h-screen w-full overflow-hidden"
+        className="relative h-[60svh] w-full overflow-hidden md:h-[40svh] xl:h-screen"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
