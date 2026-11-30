@@ -4,6 +4,8 @@ import { useDarkMode } from '../components/DarkModeContext';
 import htw2 from "../assets/htw2.webp";
 import htw3 from "../assets/htw3.webp";
 import howItWorksVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1.mp4";
+import howItWorksDarkVideo from "../assets/Landing_page/PeaktewHIWAnimation_V1_dark.mp4";
+import bottomoVideo from "../assets/Promotional_video.mp4";
 
 // Animation variants
 const containerVariants = {
@@ -102,6 +104,26 @@ const steps = [
 
 const FeaturesPage = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
+const bottomVideoRef = React.useRef(null);
+const [loadBottomVideo, setLoadBottomVideo] = React.useState(false);
+
+React.useEffect(() => {
+  const section = bottomVideoRef.current;
+  if (!section) return;
+
+  const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      setLoadBottomVideo(true);
+      observer.disconnect();
+    }
+  },
+  { rootMargin: "0px 0px 1200px 0px" }
+);
+
+  observer.observe(section);
+  return () => observer.disconnect();
+}, []);
 
   return (
     <>
@@ -160,7 +182,7 @@ const FeaturesPage = () => {
         >
           <video
             className="absolute inset-0 h-full w-full object-cover object-center md:static md:h-auto md:object-contain"
-            src={howItWorksVideo}
+            src={isDarkMode ? howItWorksDarkVideo : howItWorksVideo}
             autoPlay
             loop
             muted
@@ -198,7 +220,7 @@ const FeaturesPage = () => {
       </motion.section>
 
       <motion.section
-        className="relative w-full overflow-hidden bg-white px-4 py-48 sm:px-8 md:px-16 lg:px-24"
+        className="relative w-full overflow-hidden bg-white px-4 py-16 sm:px-8 sm:py-24 md:px-16 md:py-32 lg:px-24 lg:py-40"
       >
         <div
           aria-hidden="true"
@@ -407,6 +429,29 @@ const FeaturesPage = () => {
           </motion.div>
         </div>
       </motion.section> */}
+      <section
+        ref={bottomVideoRef}
+        className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-12"
+      >
+        <div
+          className={`aspect-video overflow-hidden rounded-2xl transition-colors duration-500 ${
+            isDarkMode
+              ? "bg-[linear-gradient(135deg,#3D0B63_0%,#220239_55%,#7E3FAC_100%)] shadow-[0_20px_70px_rgba(156,101,212,0.42)]"
+              : "bg-[linear-gradient(135deg,#F7F1FF_0%,#EADCF7_55%,#CFA9E8_100%)] shadow-[0_18px_55px_rgba(126,63,172,0.38)]"
+          }`}
+        >
+          {loadBottomVideo && (
+            <video
+              src={bottomoVideo}
+              className="block h-full w-full rounded-2xl bg-transparent object-contain"
+              aria-label="How PeakTew works"
+              preload="metadata"
+              controls
+              playsInline
+            />
+          )}
+        </div>
+      </section>
     </>
   );
 };

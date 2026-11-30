@@ -17,6 +17,7 @@ import not5Desktop from "../assets/Landing_page/not5-640.png";
 import welcome from "../assets/Landing_page/welcome.webp";
 import gradient from "../assets/Landing_page/gradient.png";
 import anime from "../assets/Landing_page/Homepage Animation.mp4";
+import darkAnime from "../assets/Landing_page/Homepage Animation_dark.mp4";
 import mascot from "../assets/Landing_page/mascot.png";
 import globeImage from "../assets/Landing_page/globe_img.png";
 import gradient3 from "../assets/Landing_page/gradient-3.png";
@@ -456,7 +457,7 @@ const LandingPage = () => {
             delay={0.1}
             top="5%"
             left="15%"
-            className="hidden sm:block"
+            className="notification-card--mobile-first"
           />
           <NotificationCard
             mobileSrc={not2Mobile}
@@ -500,15 +501,15 @@ const LandingPage = () => {
             delay={0.5}
             top="36%"
             left="20%"
-            className="z-10"
+            className="z-10 md:max-[1367px]:hidden"
           />
 
           {/* Welcome Message */}
           <motion.img
             src={welcome}
             alt="WELCOME"
-            className="absolute w-[300px] sm:w-[400px] md:w-[600px] lg:w-[850px] z-5"
-            style={{ top: "35%", left: "25%", transform: "translateX(-50%)" }}
+            className="absolute left-[63%] -translate-x-1/2 sm:left-0 sm:right-0 sm:mx-auto sm:translate-x-0 w-[300px] sm:w-[400px] md:w-[600px] lg:w-[700px] lg:mt-20 z-5"
+            style={{ top: "35%" }}
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -522,7 +523,7 @@ const LandingPage = () => {
 
           {/* Review Bubbles */}
           <motion.div
-            className="absolute left-[5%] bottom-[44%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[20%] md:bottom-[40%] lg:left-[30%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-1 absolute left-[1%] 2xl:left-[30%] bottom-[48%] w-[200px] sm:left-[15%] sm:bottom-[46%] sm:w-[260px] md:left-[10%] md:bottom-[40%] lg:left-[15%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -543,25 +544,25 @@ const LandingPage = () => {
                 ))}
             </div>
             <div className="text-xs sm:text-sm font-semibold text-[#220239] dark:text-white mb-1">
-              Brilliant
+              A great way to break the ice
             </div>
             <div className="text-xs text-[#220239] dark:text-white mb-2 sm:mb-4">
-              I love this app so much!!
+              Meeting people nearby feels so much easier.
             </div>
             <div className="flex items-center space-x-2">
               <img
                 src={pfp}
-                alt="Aananya J"
+                alt="Emma W"
                 className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover"
               />
               <span className="text-xs text-[#220239] dark:text-white font-medium">
-                Aananya J
+                Emma W
               </span>
             </div>
           </motion.div>
 
           <motion.div
-            className="absolute left-[45%] bottom-[18%] w-[200px] sm:left-[55%] sm:bottom-[23%] sm:w-[260px] md:left-[60%] md:bottom-[32%] lg:left-[62%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-2 absolute left-[45%] bottom-[18%] w-[200px] sm:left-[55%] sm:bottom-[23%] sm:w-[260px] md:left-[60%] md:bottom-[32%] lg:left-[62%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -600,7 +601,7 @@ const LandingPage = () => {
           </motion.div>
 
           <motion.div
-            className="absolute left-[5%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[15%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
+            className="ipad-review-3 absolute left-[5%] 2xl:left-[32%] bottom-[2%] w-[200px] sm:left-[10%] sm:bottom-[5%] sm:w-[260px] md:left-[15%] md:bottom-[10%] lg:left-[22%] px-3 sm:px-4 py-2 sm:py-3 z-30 rounded-2xl border border-white/30 bg-white/20 dark:bg-[#1a1a2e]/20 backdrop-blur-xl shadow-xl"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -643,7 +644,7 @@ const LandingPage = () => {
       {/* Video Section */}
       <motion.div
         ref={videoSectionRef}
-        className="relative h-screen w-full overflow-hidden"
+        className="relative h-[60svh] w-full overflow-hidden md:h-[40svh] xl:h-screen"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
@@ -651,7 +652,7 @@ const LandingPage = () => {
       >
         <div className="absolute inset-0 bg-black/10 z-0 videoDiv">
           <video
-            src={shouldLoadLandingVideo ? anime : undefined}
+            src={shouldLoadLandingVideo ? (isDarkMode ? darkAnime : anime) : undefined}
             autoPlay
             loop
             muted
