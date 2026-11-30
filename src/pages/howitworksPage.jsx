@@ -433,11 +433,17 @@ React.useEffect(() => {
         ref={bottomVideoRef}
         className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8"
       >
-        <div className="aspect-video overflow-hidden rounded-2xl bg-[#220239]">
+        <div
+          className={`aspect-video overflow-hidden rounded-2xl border p-1 transition-colors duration-500 ${
+            isDarkMode
+              ? "border-white/20 bg-[#220239] shadow-[0_18px_60px_rgba(124,58,237,0.28)]"
+              : "border-[#E2D3ED] bg-[#220239] shadow-[0_18px_50px_rgba(71,9,116,0.16)]"
+          }`}
+        >
           {loadBottomVideo && (
             <video
               src={bottomoVideo}
-              className="block h-full w-full object-contain"
+              className="block h-full w-full rounded-[calc(1rem-4px)] bg-black object-contain"
               aria-label="How PeakTew works"
               preload="metadata"
               controls
