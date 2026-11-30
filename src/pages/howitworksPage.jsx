@@ -431,7 +431,7 @@ React.useEffect(() => {
       </motion.section> */}
       <section
         ref={bottomVideoRef}
-        className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-12"
+        className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-12 pb-20 sm:pb-40"
       >
         <div
           className={`aspect-video overflow-hidden rounded-2xl transition-colors duration-500 ${
