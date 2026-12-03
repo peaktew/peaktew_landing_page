@@ -101,7 +101,7 @@ export default function TrackClicks() {
 
     return (
         <main
-            className={`min-h-screen w-full px-5 py-10 sm:px-8 sm:py-14 flex flex-col justify-between transition-colors duration-300 ${isDarkMode
+            className={`min-h-[100dvh] w-full px-5 py-6 sm:px-8 sm:py-10 flex flex-col justify-between transition-colors duration-300 ${isDarkMode
                     ? "dark bg-[#220239] text-white"
                     : "bg-white text-[#220239]"
                 }`}
@@ -152,8 +152,8 @@ export default function TrackClicks() {
             {/* Footer */}
             <p
                 className={`mt-8 text-xs sm:text-sm text-center max-w-md mx-auto ${isDarkMode
-                        ? "text-purple-200/65"
-                        : "text-[#220239]/60"
+                    ? "text-purple-200/65"
+                    : "text-[#220239]/60"
                     }`}
             >
                 If the store doesn't open automatically, please open this link in your browser.
