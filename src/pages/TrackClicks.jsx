@@ -14,7 +14,11 @@
  *
  */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
+import { motion } from "framer-motion";
+import { useDarkMode } from "../components/DarkModeContext";
+import apple from "../assets/apple.png";
+import play from "../assets/play.png";
 
 const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
@@ -24,23 +28,6 @@ const ANDROID_STORE_URL =
 
 const IOS_STORE_URL =
     "https://apps.apple.com/us/app/peaktew/id6504442833";
-
-function detectPlatform() {
-    const ua = navigator.userAgent;
-
-    if (/android/i.test(ua)) return "android";
-
-    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
-
-    if (
-        navigator.platform === "MacIntel" &&
-        navigator.maxTouchPoints > 1
-    ) {
-        return "ios";
-    }
-
-    return null;
-}
 
 function getVisitorId() {
     const key = "peaktew_visitor_id";
@@ -68,109 +55,108 @@ function getVisitorId() {
     }
 }
 
+function getCampaignCode() {
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1].trim() : "";
+}
+
 export default function TrackClicks() {
-    const [message, setMessage] = useState(
-        "Taking you to PeakTew..."
-    );
+    const { isDarkMode } = useDarkMode();
+    const trackedRef = useRef({});
 
-    const startedRef = useRef(false);
+    const campaignCode = getCampaignCode();
 
-    useEffect(() => {
-        if (startedRef.current) return;
-        startedRef.current = true;
+    const isValidCampaign =
+        Boolean(campaignCode) && campaignCode.toLowerCase() !== "go";
 
-        async function trackAndRedirect() {
-            // Read the campaign code from the URL path.
-            // Example: /go/001 -> 001
-            const campaignCode = window.location.pathname
-                .split("/")
-                .filter(Boolean)
-                .pop();
+    const handleStoreClick = (platform) => {
+        if (!isValidCampaign) return;
 
-            if (!campaignCode || !campaignCode.trim()) {
-                setMessage("This link is invalid.");
-                return;
-            }
+        const dedupeKey = `${campaignCode}:${platform}`;
 
-            const platform = detectPlatform();
+        if (trackedRef.current[dedupeKey]) return;
 
-            if (!platform) {
-                setMessage(
-                    "Please open this link on an Android or iOS device."
-                );
-                return;
-            }
+        trackedRef.current[dedupeKey] = true;
 
-            const storeUrl =
-                platform === "android"
-                    ? ANDROID_STORE_URL
-                    : IOS_STORE_URL;
+        try {
+            const trackingUrl = new URL(APPS_SCRIPT_URL);
 
-            try {
-                const trackingUrl = new URL(APPS_SCRIPT_URL);
+            trackingUrl.searchParams.set("campaignCode", campaignCode);
+            trackingUrl.searchParams.set("platform", platform);
+            trackingUrl.searchParams.set("visitorId", getVisitorId());
 
-                trackingUrl.searchParams.set(
-                    "campaignCode",
-                    campaignCode.trim()
-                );
-
-                trackingUrl.searchParams.set(
-                    "platform",
-                    platform
-                );
-
-                trackingUrl.searchParams.set(
-                    "visitorId",
-                    getVisitorId()
-                );
-
-                console.log("Tracking campaign code:", campaignCode);
-                console.log("Detected platform:", platform);
-
-                // Send the tracking request in the background.
-                // No Google account cookies are sent.
-                const trackingRequest = fetch(
-                    trackingUrl.toString(),
-                    {
-                        method: "GET",
-                        mode: "no-cors",
-                        credentials: "omit",
-                        cache: "no-store",
-                        keepalive: true,
-                    }
-                ).catch((error) => {
-                    console.error(
-                        "Background tracking failed:",
-                        error
-                    );
-                });
-
-                // Give tracking up to 3 seconds before navigating.
-                await Promise.race([
-                    trackingRequest,
-                    new Promise((resolve) =>
-                        setTimeout(resolve, 3000)
-                    ),
-                ]);
-
-                // Redirect to the appropriate app store.
-                window.location.replace(storeUrl);
-
-            } catch (error) {
-                console.error("Tracking error:", error);
-
-                // Still redirect even if tracking fails.
-                window.location.replace(storeUrl);
-            }
+            fetch(trackingUrl.toString(), {
+                method: "GET",
+                mode: "no-cors",
+                credentials: "omit",
+                cache: "no-store",
+                keepalive: true,
+            }).catch((error) => {
+                console.error("Background tracking failed:", error);
+            });
+        } catch (error) {
+            console.error("Tracking error:", error);
         }
-
-        trackAndRedirect();
-    }, []);
+    };
 
     return (
-        <main className="min-h-screen flex items-center justify-center p-6">
-            <p className="text-gray-600 text-center">
-                {message}
+        <main
+            className={`min-h-screen w-full px-5 py-10 sm:px-8 sm:py-14 flex flex-col justify-between transition-colors duration-300 ${isDarkMode
+                    ? "dark bg-[#220239] text-white"
+                    : "bg-white text-[#220239]"
+                }`}
+        >
+            <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-center gap-9">
+
+                {/* Heading */}
+                <h1 className="section-heading-gradient text-3xl sm:text-5xl font-extrabold tracking-tight text-center">
+                    Get PeakTew
+                </h1>
+
+                {/* Store Buttons */}
+                <div className="flex flex-col items-center gap-6 w-full">
+
+                    <motion.a
+                        href={IOS_STORE_URL}
+                        rel="noopener noreferrer"
+                        onClick={() => handleStoreClick("ios")}
+                        whileTap={{ scale: 0.96 }}
+                        className="w-full flex items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                        aria-label="Download PeakTew on the App Store"
+                    >
+                        <img
+                            src={apple}
+                            alt="Download on the App Store"
+                            className="w-full max-w-[270px] h-[76px] sm:max-w-[300px] sm:h-[84px] object-contain"
+                        />
+                    </motion.a>
+
+                    <motion.a
+                        href={ANDROID_STORE_URL}
+                        rel="noopener noreferrer"
+                        onClick={() => handleStoreClick("android")}
+                        whileTap={{ scale: 0.96 }}
+                        className="w-full flex items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                        aria-label="Get PeakTew on Google Play"
+                    >
+                        <img
+                            src={play}
+                            alt="Get it on Google Play"
+                            className="w-full max-w-[270px] h-[76px] sm:max-w-[300px] sm:h-[84px] object-contain"
+                        />
+                    </motion.a>
+
+                </div>
+            </div>
+
+            {/* Footer */}
+            <p
+                className={`mt-8 text-xs sm:text-sm text-center max-w-md mx-auto ${isDarkMode
+                        ? "text-purple-200/65"
+                        : "text-[#220239]/60"
+                    }`}
+            >
+                If the store doesn't open automatically, please open this link in your browser.
             </p>
         </main>
     );
