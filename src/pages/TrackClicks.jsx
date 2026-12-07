@@ -1,4 +1,3 @@
-
 /**
  * INTERNAL CAMPAIGN CLICK-TRACKING PAGE
  *
@@ -21,7 +20,8 @@ import apple from "../assets/apple.png";
 import play from "../assets/play.png";
 
 const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
+    "https://script.google.com/macros/s/AKfycbxaHuqV6lAJcVm55cilJuPXQatJEL6S0KgaDEHF3jzwDaHrZtTX4TdXZ5ylQUJXQ9j6UA/exec";
+// "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
 
 const ANDROID_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.peaktew.apps";
@@ -69,6 +69,10 @@ export default function TrackClicks() {
     const isValidCampaign =
         Boolean(campaignCode) && campaignCode.toLowerCase() !== "go";
 
+    const androidHref = isValidCampaign
+        ? `${ANDROID_STORE_URL}&referrer=${encodeURIComponent(campaignCode)}`
+        : ANDROID_STORE_URL;
+
     const handleStoreClick = (platform) => {
         if (!isValidCampaign) return;
 
@@ -85,15 +89,23 @@ export default function TrackClicks() {
             trackingUrl.searchParams.set("platform", platform);
             trackingUrl.searchParams.set("visitorId", getVisitorId());
 
-            fetch(trackingUrl.toString(), {
-                method: "GET",
-                mode: "no-cors",
-                credentials: "omit",
-                cache: "no-store",
-                keepalive: true,
-            }).catch((error) => {
-                console.error("Background tracking failed:", error);
-            });
+            const urlString = trackingUrl.toString();
+            const queuedByBeacon =
+                typeof navigator !== "undefined" &&
+                typeof navigator.sendBeacon === "function" &&
+                navigator.sendBeacon(urlString);
+
+            if (!queuedByBeacon) {
+                fetch(urlString, {
+                    method: "GET",
+                    mode: "no-cors",
+                    credentials: "omit",
+                    cache: "no-store",
+                    keepalive: true,
+                }).catch((error) => {
+                    console.error("Background tracking failed:", error);
+                });
+            }
         } catch (error) {
             console.error("Tracking error:", error);
         }
@@ -102,8 +114,8 @@ export default function TrackClicks() {
     return (
         <main
             className={`min-h-[100dvh] w-full px-5 py-6 sm:px-8 sm:py-10 flex flex-col justify-between transition-colors duration-300 ${isDarkMode
-                    ? "dark bg-[#220239] text-white"
-                    : "bg-white text-[#220239]"
+                ? "dark bg-[#220239] text-white"
+                : "bg-white text-[#220239]"
                 }`}
         >
             <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-center gap-9">
@@ -132,7 +144,7 @@ export default function TrackClicks() {
                     </motion.a>
 
                     <motion.a
-                        href={ANDROID_STORE_URL}
+                        href={androidHref}
                         rel="noopener noreferrer"
                         onClick={() => handleStoreClick("android")}
                         whileTap={{ scale: 0.96 }}
