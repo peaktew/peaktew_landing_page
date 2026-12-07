@@ -21,7 +21,7 @@ import play from "../assets/play.png";
 
 const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbxaHuqV6lAJcVm55cilJuPXQatJEL6S0KgaDEHF3jzwDaHrZtTX4TdXZ5ylQUJXQ9j6UA/exec";
-    // "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
+// "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
 
 const ANDROID_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.peaktew.apps";
@@ -77,7 +77,7 @@ export default function TrackClicks() {
         : ANDROID_STORE_URL;
 
     const iosHref = isValidCampaign
-        ? `${CHOTTULINK_IOS_URL}?campaignCode=${encodeURIComponent(campaignCode)}`
+        ? `${CHOTTULINK_IOS_URL}?campaignCode=${encodeURIComponent(campaignCode)}&_ch_incp=1`
         : IOS_STORE_URL;
 
     const handleStoreClick = (platform) => {
