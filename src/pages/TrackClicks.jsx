@@ -21,13 +21,16 @@ import play from "../assets/play.png";
 
 const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbxaHuqV6lAJcVm55cilJuPXQatJEL6S0KgaDEHF3jzwDaHrZtTX4TdXZ5ylQUJXQ9j6UA/exec";
-// "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
+    // "https://script.google.com/macros/s/AKfycbzNnmerPPqYbZxois9MDghPTLNV0joOQMlYT485c49Q4S65uYQY4WNHtnStAhNq_7eTlA/exec";
 
 const ANDROID_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.peaktew.apps";
 
 const IOS_STORE_URL =
     "https://apps.apple.com/us/app/peaktew/id6504442833";
+
+const CHOTTULINK_IOS_URL =
+    "https://peaktew.chottu.link/go";
 
 function getVisitorId() {
     const key = "peaktew_visitor_id";
@@ -72,6 +75,10 @@ export default function TrackClicks() {
     const androidHref = isValidCampaign
         ? `${ANDROID_STORE_URL}&referrer=${encodeURIComponent(campaignCode)}`
         : ANDROID_STORE_URL;
+
+    const iosHref = isValidCampaign
+        ? `${CHOTTULINK_IOS_URL}?campaignCode=${encodeURIComponent(campaignCode)}`
+        : IOS_STORE_URL;
 
     const handleStoreClick = (platform) => {
         if (!isValidCampaign) return;
@@ -129,7 +136,7 @@ export default function TrackClicks() {
                 <div className="flex flex-col items-center gap-6 w-full">
 
                     <motion.a
-                        href={IOS_STORE_URL}
+                        href={iosHref}
                         rel="noopener noreferrer"
                         onClick={() => handleStoreClick("ios")}
                         whileTap={{ scale: 0.96 }}
@@ -149,7 +156,7 @@ export default function TrackClicks() {
                         onClick={() => handleStoreClick("android")}
                         whileTap={{ scale: 0.96 }}
                         className="w-full flex items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-                        aria-label="Get PeakTew on Google Play"
+                        aria-label="Get it on Google Play"
                     >
                         <img
                             src={play}
